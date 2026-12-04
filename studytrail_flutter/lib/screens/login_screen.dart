@@ -46,14 +46,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _google() async {
-    final auth = context.read<AuthStore>();
-    if (auth.busy) return;
-    final ok = await auth.signInWithGoogle();
-    if (!mounted || ok) return;
-    _toast(auth.error ?? 'Google sign-in failed.');
-  }
-
   Future<void> _forgotPassword() async {
     final auth = context.read<AuthStore>();
     if (Validators.email(_email.text) != null) {
@@ -146,22 +138,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 22),
                     PillButton(busy ? 'Signing in…' : 'Sign in',
                         loading: busy, onTap: busy ? null : _submit),
-                    const SizedBox(height: 20),
-                    const OrDivider(),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                            child: SocialButton(
-                                label: 'Google',
-                                icon: Symbols.g_mobiledata,
-                                onTap: busy ? null : _google)),
-                        const SizedBox(width: 12),
-                        Expanded(
-                            child: SocialButton(
-                                label: 'Apple', icon: Symbols.phone_iphone)),
-                      ],
-                    ),
+                    // Google and Apple are off on the hosted project, so their
+                    // buttons are hidden; email is the only way in for now.
+                    // OrDivider and SocialButton stay for when Google returns.
                   ],
                 ),
               ),

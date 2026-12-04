@@ -7,7 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/nav.dart';
 import 'login_screen.dart'
-    show BrandMark, FieldLabel, InputField, OrDivider, SocialButton, Validators;
+    show BrandMark, FieldLabel, InputField, Validators;
 
 /// Account creation screen — mirrors the login layout with name + terms.
 /// On success the auth gate takes over; when the project has email
@@ -63,14 +63,6 @@ class _SignupScreenState extends State<SignupScreen> {
     } else {
       widget.onCreate?.call();
     }
-  }
-
-  Future<void> _google() async {
-    final auth = context.read<AuthStore>();
-    if (auth.busy) return;
-    final ok = await auth.signInWithGoogle();
-    if (!mounted || ok) return;
-    _toast(auth.error ?? 'Google sign-in failed.');
   }
 
   void _toast(String message) {
@@ -161,22 +153,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         loading: busy,
                         trailingIcon: Symbols.arrow_forward,
                         onTap: busy ? null : _submit),
-                    const SizedBox(height: 20),
-                    const OrDivider(),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                            child: SocialButton(
-                                label: 'Google',
-                                icon: Symbols.g_mobiledata,
-                                onTap: busy ? null : _google)),
-                        const SizedBox(width: 12),
-                        Expanded(
-                            child: SocialButton(
-                                label: 'Apple', icon: Symbols.phone_iphone)),
-                      ],
-                    ),
+                    // Google and Apple are off on the hosted project, so their
+                    // buttons are hidden; email is the only way in for now.
+                    // OrDivider and SocialButton (login_screen.dart) stay for when Google returns.
                   ],
                 ),
               ),
